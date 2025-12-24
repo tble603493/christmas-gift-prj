@@ -369,13 +369,13 @@ body,
     transition: transform 0.2s;
 }
 
-/* .hint {
-      position: absolute;
-      bottom: -80px;
-      width: 100%;
-      text-align: center;
-      color: white;
-  } */
+.hint {
+    position: absolute;
+    bottom: -80px;
+    width: 100%;
+    text-align: center;
+    color: white;
+}
 .card-large button:hover {
     transform: scale(1.05);
     background: #a31c1e;

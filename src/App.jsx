@@ -14,7 +14,6 @@ const App = () => {
     const [name, setName] = useState("");
     const [isStarted, setIsStarted] = useState(false);
 
-    // Logic xoay 3D khi kéo
     const x = useMotionValue(0);
     const y = useMotionValue(0);
     const rotateX = useTransform(y, [-100, 100], [45, -45]);
@@ -22,7 +21,6 @@ const App = () => {
 
     const bgMusic = useRef(null);
 
-    // Khởi tạo nhạc một lần duy nhất khi component được gắn (mount)
     useEffect(() => {
         bgMusic.current = new Howl({
             src: ["/bg-music.mp3"],
@@ -81,7 +79,6 @@ const App = () => {
 
     return (
         <div className="container">
-            {/* Lớp tuyết rơi ổn định */}
             <div className="snow-bg">
                 {snowflakes.map((flake) => (
                     <div
@@ -98,7 +95,6 @@ const App = () => {
                     </div>
                 ))}
             </div>
-            {/* Màn hình nhập tên */}
             <AnimatePresence>
                 {!isStarted && (
                     <>
@@ -134,7 +130,6 @@ const App = () => {
                         {isOpen ? "🔔" : "🎵"}
                     </button>
 
-                    {/* TUẦN LỘC: Đã cập nhật quỹ đạo lên xuống và nghiêng đầu */}
                     <motion.img
                         src="/reindeer.png"
                         alt="Flying Reindeer"
@@ -147,8 +142,8 @@ const App = () => {
                         }}
                         animate={{
                             x: "110vw",
-                            y: ["-30vh", "-35vh", "-30vh"], // Di chuyển lên xuống
-                            rotate: [-10, 10, -10], // Nghiêng đầu theo nhịp
+                            y: ["-30vh", "-35vh", "-30vh"],
+                            rotate: [-10, 10, -10],
                             opacity: [0, 1, 1, 0],
                         }}
                         transition={{
