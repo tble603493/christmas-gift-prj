@@ -1,0 +1,382 @@
+:root {
+    --box-color: #d42426;
+    --ribbon-color: #ffd700;
+}
+
+html,
+body,
+#root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle, #1a472a, #0a2d18);
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 2000px; /* Tăng perspective để nhìn 3D rõ hơn */
+    position: relative;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10vh;
+    color: white;
+    user-select: none;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.3;
+    }
+}
+
+.name-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.name-form {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 5px solid var(--ribbon-color);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+.name-form h2 {
+    color: var(--box-color);
+    margin-bottom: 20px;
+}
+
+.name-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.name-form input:focus {
+    border-color: var(--box-color);
+}
+
+.name-form button {
+    background: var(--box-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.name-form button:hover {
+    transform: scale(1.05);
+    background: #a31c1e;
+}
+
+.landscape {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 300px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 8% 40px 8%;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.tree-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.christmas-tree-img {
+    width: 280px;
+    filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.5));
+}
+
+.snowman-img {
+    width: 150px;
+    filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.5));
+    margin-bottom: 10px;
+}
+
+.snow-floor {
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background: #fff;
+
+    filter: blur(5px);
+    z-index: -1;
+}
+.lights-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: blink 1.5s infinite alternate;
+}
+
+@keyframes blink {
+    0% {
+        opacity: 0.4;
+        transform: scale(0.8);
+        box-shadow: 0 0 5px currentColor;
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.2);
+        box-shadow: 0 0 15px currentColor, 0 0 25px currentColor;
+    }
+}
+
+.dot-1 {
+    top: 20%;
+    left: 50%;
+    color: red;
+    background: red;
+}
+.dot-2 {
+    top: 35%;
+    left: 45%;
+    color: gold;
+    background: gold;
+    animation-delay: 0.2s;
+}
+.dot-3 {
+    top: 45%;
+    left: 55%;
+    color: cyan;
+    background: cyan;
+    animation-delay: 0.4s;
+}
+.dot-4 {
+    top: 60%;
+    left: 40%;
+    color: lime;
+    background: lime;
+    animation-delay: 0.6s;
+}
+.dot-5 {
+    top: 70%;
+    left: 60%;
+    color: magenta;
+    background: magenta;
+    animation-delay: 0.8s;
+}
+.dot-6 {
+    top: 80%;
+    left: 35%;
+    color: red;
+    background: red;
+    animation-delay: 0.1s;
+}
+.dot-7 {
+    top: 85%;
+    left: 55%;
+    color: gold;
+    background: gold;
+    animation-delay: 0.3s;
+}
+.dot-8 {
+    top: 75%;
+    left: 45%;
+    color: cyan;
+    background: cyan;
+    animation-delay: 0.5s;
+}
+
+/* Tuần lộc */
+.flying-reindeer {
+    position: absolute;
+    width: 160px;
+    z-index: 40;
+    filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.3));
+    pointer-events: none;
+}
+
+.gift-wrapper {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    transform: rotateX(-15deg) rotateY(30deg);
+}
+
+.box-body,
+.box-lid {
+    transform-style: preserve-3d;
+    position: absolute;
+}
+
+.face,
+.lid-face {
+    position: absolute;
+    background: var(--box-color);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.2);
+}
+
+.face {
+    width: 200px;
+    height: 200px;
+}
+.front {
+    transform: translateZ(100px);
+}
+.back {
+    transform: rotateY(180deg) translateZ(100px);
+}
+.left {
+    transform: rotateY(-90deg) translateZ(100px);
+}
+.right {
+    transform: rotateY(90deg) translateZ(100px);
+}
+.bottom {
+    transform: rotateX(-90deg) translateZ(100px);
+    background: #8b0000;
+}
+
+.box-lid {
+    width: 210px;
+    height: 50px;
+    top: -5px;
+    left: -5px;
+}
+.lid-face {
+    background: var(--box-color);
+}
+.lid-top {
+    width: 210px;
+    height: 210px;
+    transform: rotateX(90deg) translateZ(105px);
+}
+.lid-front {
+    width: 210px;
+    height: 50px;
+    transform: translateZ(105px);
+}
+.lid-back {
+    width: 210px;
+    height: 50px;
+    transform: rotateY(180deg) translateZ(105px);
+}
+.lid-left {
+    width: 210px;
+    height: 50px;
+    transform: rotateY(-90deg) translateZ(105px);
+}
+.lid-right {
+    width: 210px;
+    height: 50px;
+    transform: rotateY(90deg) translateZ(105px);
+}
+
+.face::before,
+.lid-face::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 40px;
+    height: 100%;
+    background: var(--ribbon-color);
+    transform: translateX(-50%);
+}
+
+.card-large {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 320px;
+    z-index: 1000;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 5px solid var(--ribbon-color);
+}
+
+.music-toggle {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-large button {
+    background: var(--box-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+/* .hint {
+      position: absolute;
+      bottom: -80px;
+      width: 100%;
+      text-align: center;
+      color: white;
+  } */
+.card-large button:hover {
+    transform: scale(1.05);
+    background: #a31c1e;
+}
